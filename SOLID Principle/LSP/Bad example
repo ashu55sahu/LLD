@@ -1,0 +1,51 @@
+'''L - Liskov Substitution Principle (LSP)
+
+Definition: It states that objects of a parent class should be replaceable with objects of a child class without breaking the program.
+
+Simple terms:
+• If Child class is-a Parent class, then Child should work exactly like Parent
+• You should be able to use Child class whenever Parent class is expected
+• Child class should not break the behavior that Parent class promises
+
+No class should be forced to implement methods it doesn't use.
+Split large interfaces into smaller, more specific ones.
+'''
+from abc import ABC, abstractmethod
+
+class BankAccount(ABC):
+    def __init__(self, balance:int):
+        self.balance = balance
+    @abstractmethod
+    def deposite(self):
+        pass
+    @abstractmethod
+    def withdraw(self):
+        pass
+
+class SavingAccount(BankAccount):
+    def __init__(self, balance):
+        super().__init__(balance)
+    def deposite(self, amount):
+        self.balance+=amount
+        print(f"Deposited {amount}, Current balance: {self.balance}")
+    def withdraw(self, amount):
+        if amount>self.balance:
+            raise ValueError("Insufficient Balance")
+        self.balance-=amount
+        print(f"Withdrew {amount}, Current balance: {self.balance}")
+class FixedDeposite(BankAccount):
+    def __init__(self, balance):
+        super().__init__(balance)
+    def deposite(self, amount):
+        self.balance+=amount
+        print(f"Deposited {amount}, Current balance: {self.balance}")
+    def withdraw(self, amount):
+        raise NotImplementedError("Withdraw is not allowed in Fixed Deposite Account")
+
+save = SavingAccount(1000)
+save.deposite(2000)
+save.withdraw(500)
+
+fd = FixedDeposite(5000)
+fd.deposite(1000)
+fd.withdraw(500)

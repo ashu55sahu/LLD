@@ -1,0 +1,23 @@
+from abc import ABC ,abstractmethod
+
+class Employee(ABC):
+    @abstractmethod
+    def eat(self):
+        pass
+    @abstractmethod
+    def work(self):
+        pass
+
+class worker(Employee):
+    def eat(self):
+        print("Worker is eating")
+    def work(self):
+        print("Worker is working")
+class Robot(Employee):
+    def work(self):
+        print("Robot is working")
+    def eat(self):
+        raise Exception("Robot can't eat")
+
+rb = Robot
+rb().work()
