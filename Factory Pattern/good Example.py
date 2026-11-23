@@ -1,3 +1,6 @@
+"""Factory Design Pattern
+The Factory Pattern creates objects without forcing the caller to know which exact class is instantiated.
+"""
 class Pizza:
     def prepare(self):
         print("Pizza is preparing..")
