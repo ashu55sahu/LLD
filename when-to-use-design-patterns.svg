@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1760" viewBox="0 0 1400 1760" role="img" aria-labelledby="title description">
+  <title id="title">When to Use Which Design Pattern</title>
+  <desc id="description">A categorized guide to creational, structural, and behavioral design patterns and their purposes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #172033; }
+      .title { font-size: 46px; font-weight: 750; letter-spacing: -1px; }
+      .subtitle { font-size: 19px; fill: #64748b; }
+      .category { font-size: 24px; font-weight: 700; }
+      .question { font-size: 16px; font-weight: 550; fill: #475569; }
+      .pattern { font-size: 17px; font-weight: 650; }
+      .description { font-size: 16px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1760" fill="#f8fafc"/>
+  <text class="title" x="700" y="82" text-anchor="middle">When to Use Which Design Pattern</text>
+  <text class="subtitle" x="700" y="119" text-anchor="middle">Choose a pattern based on the kind of problem you need to solve.</text>
+
+  <g aria-label="Creational patterns">
+    <rect x="380" y="165" width="980" height="390" rx="24" fill="#fff" stroke="#e9d8f2" stroke-width="2"/>
+    <rect x="60" y="300" width="260" height="58" rx="14" fill="#f1ddf3"/>
+    <text class="category" x="190" y="338" text-anchor="middle">Creational</text>
+    <text class="question" x="190" y="385" text-anchor="middle">
+      <tspan x="190">When the problem is about</tspan>
+      <tspan x="190" dy="23">object creation.</tspan>
+    </text>
+    <path d="M320 330H365" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="405" y="188" width="930" height="62" rx="13" fill="#f8f3fa"/>
+      <rect x="405" y="188" width="238" height="62" rx="13" fill="#efdff2"/>
+      <text class="pattern" x="425" y="226">Singleton</text>
+      <text class="description" x="665" y="226">Makes sure there is just one instance.</text>
+    </g>
+    <g>
+      <rect x="405" y="258" width="930" height="62" rx="13" fill="#f8f3fa"/>
+      <rect x="405" y="258" width="238" height="62" rx="13" fill="#efdff2"/>
+      <text class="pattern" x="425" y="296">Factory Method</text>
+      <text class="description" x="665" y="296">Assigns subclasses the task of instantiating objects.</text>
+    </g>
+    <g>
+      <rect x="405" y="328" width="930" height="62" rx="13" fill="#f8f3fa"/>
+      <rect x="405" y="328" width="238" height="62" rx="13" fill="#efdff2"/>
+      <text class="pattern" x="425" y="366">Abstract Factory</text>
+      <text class="description" x="665" y="355">
+        <tspan x="665">Constructs related object families without defining their</tspan>
+        <tspan x="665" dy="22">concrete classes.</tspan>
+      </text>
+    </g>
+    <g>
+      <rect x="405" y="398" width="930" height="62" rx="13" fill="#f8f3fa"/>
+      <rect x="405" y="398" width="238" height="62" rx="13" fill="#efdff2"/>
+      <text class="pattern" x="425" y="436">Prototype</text>
+      <text class="description" x="665" y="436">Clones objects to provide a template example.</text>
+    </g>
+    <g>
+      <rect x="405" y="468" width="930" height="62" rx="13" fill="#f8f3fa"/>
+      <rect x="405" y="468" width="238" height="62" rx="13" fill="#efdff2"/>
+      <text class="pattern" x="425" y="506">Builder</text>
+      <text class="description" x="665" y="506">Helps in building the complex objects step by step.</text>
+    </g>
+  </g>
+
+  <g aria-label="Structural patterns">
+    <rect x="380" y="590" width="980" height="480" rx="24" fill="#fff" stroke="#cfe8d0" stroke-width="2"/>
+    <rect x="60" y="785" width="260" height="58" rx="14" fill="#d9efd9"/>
+    <text class="category" x="190" y="823" text-anchor="middle">Structural</text>
+    <text class="question" x="190" y="870" text-anchor="middle">
+      <tspan x="190">When the problem is about</tspan>
+      <tspan x="190" dy="23">object composition.</tspan>
+    </text>
+    <path d="M320 815H365" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="405" y="612" width="930" height="54" rx="12" fill="#f2f8f1"/>
+      <rect x="405" y="612" width="238" height="54" rx="12" fill="#dcefd9"/>
+      <text class="pattern" x="425" y="646">Adapter</text>
+      <text class="description" x="665" y="646">Acts as a bridge between two incompatible interfaces.</text>
+    </g>
+    <g>
+      <rect x="405" y="674" width="930" height="54" rx="12" fill="#f2f8f1"/>
+      <rect x="405" y="674" width="238" height="54" rx="12" fill="#dcefd9"/>
+      <text class="pattern" x="425" y="708">Bridge</text>
+      <text class="description" x="665" y="708">Separates the abstraction from the implementation.</text>
+    </g>
+    <g>
+      <rect x="405" y="736" width="930" height="54" rx="12" fill="#f2f8f1"/>
+      <rect x="405" y="736" width="238" height="54" rx="12" fill="#dcefd9"/>
+      <text class="pattern" x="425" y="770">Composite</text>
+      <text class="description" x="665" y="770">Handles single and composite objects equally.</text>
+    </g>
+    <g>
+      <rect x="405" y="798" width="930" height="54" rx="12" fill="#f2f8f1"/>
+      <rect x="405" y="798" width="238" height="54" rx="12" fill="#dcefd9"/>
+      <text class="pattern" x="425" y="832">Decorator</text>
+      <text class="description" x="665" y="832">Adds behaviors to objects dynamically.</text>
+    </g>
+    <g>
+      <rect x="405" y="860" width="930" height="54" rx="12" fill="#f2f8f1"/>
+      <rect x="405" y="860" width="238" height="54" rx="12" fill="#dcefd9"/>
+      <text class="pattern" x="425" y="894">Facade</text>
+      <text class="description" x="665" y="894">Helps in simplifying the complex system interfaces.</text>
+    </g>
+    <g>
+      <rect x="405" y="922" width="930" height="54" rx="12" fill="#f2f8f1"/>
+      <rect x="405" y="922" width="238" height="54" rx="12" fill="#dcefd9"/>
+      <text class="pattern" x="425" y="956">Flyweight</text>
+      <text class="description" x="665" y="945">
+        <tspan x="665">Shares common parts of state between multiple objects to</tspan>
+        <tspan x="665" dy="20">reduce memory.</tspan>
+      </text>
+    </g>
+    <g>
+      <rect x="405" y="984" width="930" height="54" rx="12" fill="#f2f8f1"/>
+      <rect x="405" y="984" width="238" height="54" rx="12" fill="#dcefd9"/>
+      <text class="pattern" x="425" y="1018">Proxy</text>
+      <text class="description" x="665" y="1018">Controls the access to an object.</text>
+    </g>
+  </g>
+
+  <g aria-label="Behavioral patterns">
+    <rect x="380" y="1105" width="980" height="565" rx="24" fill="#fff" stroke="#f4dc9b" stroke-width="2"/>
+    <rect x="60" y="1340" width="260" height="58" rx="14" fill="#fff0b5"/>
+    <text class="category" x="190" y="1378" text-anchor="middle">Behavioral</text>
+    <text class="question" x="190" y="1425" text-anchor="middle">
+      <tspan x="190">When the problem is about</tspan>
+      <tspan x="190" dy="23">object interactions.</tspan>
+    </text>
+    <path d="M320 1370H365" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="405" y="1125" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1125" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1155">Observer</text>
+      <text class="description" x="665" y="1155">Observes and notifies changes in multiple objects.</text>
+    </g>
+    <g>
+      <rect x="405" y="1178" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1178" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1208">Strategy</text>
+      <text class="description" x="665" y="1208">Encapsulates the interchangeable algorithms.</text>
+    </g>
+    <g>
+      <rect x="405" y="1231" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1231" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1261">Command</text>
+      <text class="description" x="665" y="1261">Encapsulates requests as objects for decoupled execution.</text>
+    </g>
+    <g>
+      <rect x="405" y="1284" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1284" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1314">State</text>
+      <text class="description" x="665" y="1314">It changes the behavior of object with internal state.</text>
+    </g>
+    <g>
+      <rect x="405" y="1337" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1337" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1367">Visitor</text>
+      <text class="description" x="665" y="1367">It separates algorithms from objects.</text>
+    </g>
+    <g>
+      <rect x="405" y="1390" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1390" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1420">Memento</text>
+      <text class="description" x="665" y="1420">Pattern to manage object state and actions.</text>
+    </g>
+    <g>
+      <rect x="405" y="1443" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1443" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1473">Iterator</text>
+      <text class="description" x="665" y="1473">It sequentially accesses the elements of a collection.</text>
+    </g>
+    <g>
+      <rect x="405" y="1496" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1496" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1526">Mediator</text>
+      <text class="description" x="665" y="1526">Central controller managing communication between objects.</text>
+    </g>
+    <g>
+      <rect x="405" y="1549" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1549" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1579">Chain of Responsibility</text>
+      <text class="description" x="665" y="1579">Pass request through handlers until one handles it.</text>
+    </g>
+    <g>
+      <rect x="405" y="1602" width="930" height="47" rx="11" fill="#fffaf0"/>
+      <rect x="405" y="1602" width="238" height="47" rx="11" fill="#fff0b5"/>
+      <text class="pattern" x="425" y="1632">Template Method</text>
+      <text class="description" x="665" y="1632">Defines the skeleton of an algorithm.</text>
+    </g>
+  </g>
+</svg>
