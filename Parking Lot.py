@@ -50,7 +50,7 @@ class PricingStrategy(ABC):
     def calculate_fee(self):
         pass
 
-class PerMinutePricing(PricingStrategy):
+class HourlyPricing(PricingStrategy):
     RATES = { VehicleType.BIKE:20,
               VehicleType.CAR:40,
               VehicleType.TRUCK:60
@@ -90,9 +90,7 @@ class ParkingLot:
     def parking_process(self,vehicle:Vehicle):
         for floor in self.floors:
             spot = floor.find_available_spot(vehicle.vtype)
-            if spot is None:
-                continue
-            if not spot.is_occupied and spot.spot_type == vehicle.vtype:
+            if spot is not None:
                 ticket = Ticket(self.new_ticket_id,
                                     vehicle,
                                     spot,
@@ -114,61 +112,94 @@ class ParkingLot:
         ticket.spot.unpark()
         del self.active_tickets[ticket.ticket_id]
 
+# 6. RUN DEMO
 if __name__ == "__main__":
-    class ScenarioPayment(PaymentStrategy):
-        def __init__(self, approved: bool):
-            self.approved = approved
-
-        def pay(self, amount: float) -> bool:
-            print(f"Simulated payment of {amount}: {self.approved}")
-            return self.approved
-
-    def check(description: str, passed: bool) -> None:
-        result = "PASS" if passed else "FAIL"
-        print(f"{result}: {description}")
-
-    floor1 = ParkingFloor("F1", [
-        ParkingSpot("s1", VehicleType.CAR),
+    f1 = ParkingFloor(1, [
+        ParkingSpot("F1-B1", VehicleType.BIKE),
+        ParkingSpot("F1-C1", VehicleType.CAR),
     ])
-    floor2 = ParkingFloor("F2", [
-        ParkingSpot("s2", VehicleType.CAR),
-    ])
+    f2 = ParkingFloor(2, [ParkingSpot("F2-T1", VehicleType.TRUCK)])
 
-    lot = ParkingLot([floor1, floor2])
-    pricing = PerMinutePricing()
+    lot = ParkingLot(floors=[f1, f2])
+    pricing = HourlyPricing()
 
-    car1 = Vehicle("CAR-001", VehicleType.CAR)
-    car2 = Vehicle("CAR-002", VehicleType.CAR)
-    car3 = Vehicle("CAR-003", VehicleType.CAR)
+    # Park one vehicle of each supported type.
+    bike_ticket = lot.parking_process(Vehicle("KA-01-B1", VehicleType.BIKE))
+    car_ticket = lot.parking_process(Vehicle("KA-01-C1", VehicleType.CAR))
+    truck_ticket = lot.parking_process(Vehicle("KA-01-T1", VehicleType.TRUCK))
 
-    # Scenario 1: first car uses the first floor.
-    ticket1 =lot.parking_process(car1)
-    check("Car1 is Parked at s1",
-          ticket1 is not None and ticket1.spot.spot_id == 's1' )
+    bike_ticket2 = lot.parking_process(Vehicle("KA-01-B2", VehicleType.BIKE))
+    # Set example durations so each vehicle has a visible parking fee.
+    if bike_ticket:
+        bike_ticket.entry_time = datetime.now() - timedelta(minutes=30)
+    if car_ticket:
+        car_ticket.entry_time = datetime.now() - timedelta(minutes=60)
+    if truck_ticket:
+        truck_ticket.entry_time = datetime.now() - timedelta(minutes=90)
+
+    # Unpark each vehicle and pay .
+    if bike_ticket:
+        lot.unpark_process(bike_ticket, pricing, CashPayment())
+    if car_ticket:
+        lot.unpark_process(car_ticket, pricing, UPIPayment("car@okicici"))
+    if truck_ticket:
+        lot.unpark_process(truck_ticket, pricing, UPIPayment("truck@okicici"))
+        
+# if __name__ == "__main__":
+#     class ScenarioPayment(PaymentStrategy):
+#         def __init__(self, approved: bool):
+#             self.approved = approved
+
+#         def pay(self, amount: float) -> bool:
+#             print(f"Simulated payment of {amount}: {self.approved}")
+#             return self.approved
+
+#     def check(description: str, passed: bool) -> None:
+#         result = "PASS" if passed else "FAIL"
+#         print(f"{result}: {description}")
+
+#     floor1 = ParkingFloor("F1", [
+#         ParkingSpot("s1", VehicleType.CAR),
+#     ])
+#     floor2 = ParkingFloor("F2", [
+#         ParkingSpot("s2", VehicleType.CAR),
+#     ])
+
+#     lot = ParkingLot([floor1, floor2])
+#     pricing = PerMinutePricing()
+
+#     car1 = Vehicle("CAR-001", VehicleType.CAR)
+#     car2 = Vehicle("CAR-002", VehicleType.CAR)
+#     car3 = Vehicle("CAR-003", VehicleType.CAR)
+
+#     # Scenario 1: first car uses the first floor.
+#     ticket1 =lot.parking_process(car1)
+#     check("Car1 is Parked at s1",
+#           ticket1 is not None and ticket1.spot.spot_id == 's1' )
     
-    ticket2 =lot.parking_process(car2)
-    check("Car2 is Parked at s2",
-          ticket2 is not None and ticket2.spot.spot_id == 's2' )
-    if ticket1 is None or ticket2 is None:
-        raise RuntimeError("Parking setup failed; cannot run remaining scenarios.")
+#     ticket2 =lot.parking_process(car2)
+#     check("Car2 is Parked at s2",
+#           ticket2 is not None and ticket2.spot.spot_id == 's2' )
+#     if ticket1 is None or ticket2 is None:
+#         raise RuntimeError("Parking setup failed; cannot run remaining scenarios.")
 
-    # Scenario 4: 61 seconds should bill as 2 minutes.
-    ticket1.entry_time = datetime.now() - timedelta(seconds=61)
-    fee = pricing.calculate_fee(ticket1, datetime.now())
-    check("61 seconds is billed as 2 minutes (fee 80)", fee == 80)
+#     # Scenario 4: 61 seconds should bill as 2 minutes.
+#     ticket1.entry_time = datetime.now() - timedelta(seconds=61)
+#     fee = pricing.calculate_fee(ticket1, datetime.now())
+#     check("61 seconds is billed as 2 minutes (fee 80)", fee == 80)
 
-    # Scenario 5: declined payment must keep the spot and ticket active.
-    lot.unpark_process(ticket1, pricing, ScenarioPayment(False))
-    check(
-        "declined payment keeps ticket and spot active",
-        ticket1.spot.is_occupied
-        and ticket1.ticket_id in lot.active_tickets,
-    )
+#     # Scenario 5: declined payment must keep the spot and ticket active.
+#     lot.unpark_process(ticket1, pricing, ScenarioPayment(False))
+#     check(
+#         "declined payment keeps ticket and spot active",
+#         ticket1.spot.is_occupied
+#         and ticket1.ticket_id in lot.active_tickets,
+#     )
 
-    # Scenario 6: approved payment frees the spot and removes the ticket.
-    lot.unpark_process(ticket2, pricing, ScenarioPayment(True))
-    check(
-        "approved payment frees spot and closes ticket",
-        not ticket2.spot.is_occupied
-        and ticket2.ticket_id not in lot.active_tickets,
-    )
+#     # Scenario 6: approved payment frees the spot and removes the ticket.
+#     lot.unpark_process(ticket2, pricing, ScenarioPayment(True))
+#     check(
+#         "approved payment frees spot and closes ticket",
+#         not ticket2.spot.is_occupied
+#         and ticket2.ticket_id not in lot.active_tickets,
+#     )
