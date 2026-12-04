@@ -99,3 +99,19 @@
     Bank Services                 : C + P , A compromised
     Social media Post             : A + P , C compromised
     Centralized/Monolithic system : C + A , P compromised
+
+9. *Vertical Scaling*
+    
+    Increase the hardware of single server like RAM ,Hard Disk, Processor etc.
+    
+    *Pros* : Easy implementation, less power, easy management
+    
+    *Cons* : SPOF, Expensive(Quality components),Limit on hardware.
+
+10. *Horizontal Scaling*
+
+    - Adding more independent servers to share the workload behind a Load Balancer.
+
+    - *App/Web Server(Code)* : is duplicated with identical clones
+    - *DB server* : divided via Sharding(split writes) or read replicas.
+    - *Cache servers* (like Redis or Memcached) are usually divided (sharded/partitioned) across multiple nodes using Consistent Hashing so each server stores a unique slice of keys in RAM
